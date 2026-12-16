@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/app.png" alt="NotificationsYou3 Logo" width="110" />
+  <img src="assets/app.png" alt="NotificationsYou3 Logo" width="250" />
   <p><b>A fast, lightweight replacement for standard Windows notifications in the style of Material You 3.</b></p>
   <p>Replaces default system banners with clean, animated cards without slowing down your PC.</p>
 </div>
