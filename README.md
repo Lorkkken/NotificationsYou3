@@ -1,6 +1,5 @@
 <div align="center">
   <img src="assets/app.png" alt="NotificationsYou3 Logo" width="110" />
-  <h1>NotificationsYou3</h1>
   <p><b>A fast, lightweight replacement for standard Windows notifications in the style of Material You 3.</b></p>
   <p>Replaces default system banners with clean, animated cards without slowing down your PC.</p>
 </div>
@@ -43,7 +42,7 @@ Created by **Lorkken**
 ---
 
 <div align="center">
-  <h1>NotificationsYou3 (Русский)</h1>
+  <h2>(Русский)</h2>
   <p><b>Быстрая и лёгкая замена стандартных уведомлений Windows в стиле Material You 3.</b></p>
   <p>Меняет обычные системные баннеры на аккуратные анимированные карточки и почти не тратит ресурсы ПК.</p>
 </div>
