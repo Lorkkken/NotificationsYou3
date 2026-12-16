@@ -20,6 +20,8 @@
 #include <vector>
 
 static const wchar_t* kAppName        = L"NotificationsYou3";
+static const wchar_t* kAppVersion     = L"1.1";
+static const wchar_t* kAppAuthor      = L"Lorkken";
 static const wchar_t* kExeFileName    = L"NotificationsYou3.exe";
 static const wchar_t* kUninstFileName = L"Uninstall.exe";
 static const wchar_t* kRunRegKey      = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
@@ -174,7 +176,7 @@ static bool CreateShortcut(const std::wstring& lnkPath, const std::wstring& targ
     if (FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&psl))) || !psl) return false;
     psl->SetPath(targetExe.c_str());
     psl->SetWorkingDirectory(workDir.c_str());
-    psl->SetDescription(kAppName);
+    psl->SetDescription(L"NotificationsYou3 by Lorkken");
 
     IPersistFile* ppf = nullptr;
     bool ok = false;
@@ -330,8 +332,8 @@ static void PerformInstall(InstallerState* st) {
     SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"DisplayIcon", targetExe);
     SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"InstallLocation", installDir);
     SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"UninstallString", L"\"" + uninstExe + L"\" --uninstall");
-    SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"DisplayVersion", L"1.0");
-    SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"Publisher", L"Lorkken");
+    SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"DisplayVersion", kAppVersion);
+    SetRegString(HKEY_CURRENT_USER, kUninstallKey, L"Publisher", kAppAuthor);
 
     if (SendMessageW(st->chkLaunch, BM_GETCHECK, 0, 0) == BST_CHECKED) {
         ShellExecuteW(nullptr, L"open", targetExe.c_str(), nullptr, installDir.c_str(), SW_SHOWNORMAL);
@@ -409,7 +411,7 @@ static LRESULT CALLBACK InstallerWndProc(HWND h, UINT msg, WPARAM wParam, LPARAM
 
         SelectObject(hdc, st->fontSub);
         SetTextColor(hdc, RGB(148, 180, 230));
-        const wchar_t* hdrSub = L"\x0423\x0441\x0442\x0430\x043D\x043E\x0432\x043A\x0430 \x0443\x0432\x0435\x0434\x043E\x043C\x043B\x0435\x043D\x0438\x0439 \x0434\x043B\x044F Windows 10/11";
+        const wchar_t* hdrSub = L"\x0412\x0435\x0440\x0441\x0438\x044F 1.1 \x2022 \x0410\x0432\x0442\x043E\x0440: Lorkken";
         TextOutW(hdc, 24, 46, hdrSub, static_cast<int>(wcslen(hdrSub)));
 
         EndPaint(h, &ps);
@@ -489,7 +491,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     HWND hwnd = CreateWindowExW(
         0,
         wc.lpszClassName,
-        L"\x0423\x0441\x0442\x0430\x043D\x043E\x0432\x043A\x0430 \x2014 NotificationsYou3",
+        L"\x0423\x0441\x0442\x0430\x043D\x043E\x0432\x043A\x0430 \x2014 NotificationsYou3 v1.1",
         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
         sx, sy, winW, winH,
         nullptr, nullptr, hInst, &st

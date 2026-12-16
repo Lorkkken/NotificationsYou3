@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Run from the SourceСode directory in the MSYS2 UCRT64 terminal.
-# Required packages:
+# Required package:
 # pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
 
 command -v g++ >/dev/null || { echo "g++ not found. Open the MSYS2 UCRT64 terminal."; exit 1; }
@@ -24,7 +24,7 @@ g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
   -luser32 -lgdi32 -lshell32 -lole32 \
   -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
 
-echo "[3/4] Compiling installer resources (the .rc embeds the EXE)..."
+echo "[3/4] Compiling installer resources (installer.rc embeds the application EXE)..."
 windres installer.rc -O coff -o installer.res
 
 echo "[4/4] Building NotificationsYou3_Setup.exe..."
