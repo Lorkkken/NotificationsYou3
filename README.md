@@ -49,9 +49,35 @@ pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
 
 If MSYS2 asks you to close the terminal during the update, reopen UCRT64 and run the update command again.
 
-### Build the main application
+### Build
 
-Run these commands from the project root, where `NotificationsYou3.cpp` and `app.rc` are located:
+The C++ sources and resource files are in `SourceСode/` (the folder name contains a Cyrillic capital **С**). In the UCRT64 terminal, go to that directory. For example:
+
+```bash
+cd /c/path/to/NotificationsYou3/SourceСode
+```
+
+A build script is provided:
+
+```bash
+chmod +x build-msys2-ucrt64.sh
+./build-msys2-ucrt64.sh
+```
+
+The script performs the required steps in order:
+
+1. Compiles `app.rc` into `app.res`.
+2. Builds `NotificationsYou3.exe`.
+3. Compiles `installer.rc` into `installer.res`.
+4. Builds `NotificationsYou3_Setup.exe`.
+
+The order matters: `installer.rc` embeds `NotificationsYou3.exe`, so the main application must exist before the installer resources are compiled.
+
+### Manual build commands
+
+Run these commands from inside `SourceСode/`.
+
+Build the application:
 
 ```bash
 windres app.rc -O coff -o app.res
@@ -64,9 +90,7 @@ g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
   -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
 ```
 
-### Build the installer
-
-Build the main application first. The installer resource script may embed the application executable, so its resource compilation must happen after `NotificationsYou3.exe` exists.
+Then build the installer:
 
 ```bash
 windres installer.rc -O coff -o installer.res
@@ -78,8 +102,6 @@ g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
   -luser32 -lgdi32 -lshell32 -lole32 -luuid \
   -lcomctl32 -ladvapi32
 ```
-
-Make sure the resource scripts' referenced files (for example, `app.ico` and the application executable embedded by the installer) exist at the paths expected by the scripts.
 
 ### Static linking notes
 
@@ -146,9 +168,35 @@ pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
 
 Если MSYS2 попросит закрыть терминал во время обновления, откройте UCRT64 заново и повторите обновление.
 
-### Сборка основного приложения
+### Сборка
 
-Выполняйте команды из корневой папки проекта, где находятся `NotificationsYou3.cpp` и `app.rc`:
+Исходники C++ и ресурсные файлы находятся в папке `SourceСode/` (в имени папки используется кириллическая заглавная буква **С**). Перейдите в неё из терминала UCRT64:
+
+```bash
+cd /c/path/to/NotificationsYou3/SourceСode
+```
+
+В репозитории есть скрипт автоматической сборки:
+
+```bash
+chmod +x build-msys2-ucrt64.sh
+./build-msys2-ucrt64.sh
+```
+
+Скрипт выполняет действия в правильном порядке:
+
+1. Компилирует `app.rc` в `app.res`.
+2. Собирает `NotificationsYou3.exe`.
+3. Компилирует `installer.rc` в `installer.res`.
+4. Собирает `NotificationsYou3_Setup.exe`.
+
+Порядок важен: файл `installer.rc` встраивает `NotificationsYou3.exe`, поэтому сначала необходимо собрать основное приложение.
+
+### Ручная сборка
+
+Все команды выполняются из папки `SourceСode/`.
+
+Сборка приложения:
 
 ```bash
 windres app.rc -O coff -o app.res
@@ -161,9 +209,7 @@ g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
   -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
 ```
 
-### Сборка установщика
-
-Сначала соберите основное приложение. Ресурсный скрипт установщика может встраивать EXE приложения, поэтому компилировать ресурсы установщика нужно после появления `NotificationsYou3.exe`.
+Затем сборка установщика:
 
 ```bash
 windres installer.rc -O coff -o installer.res
@@ -175,8 +221,6 @@ g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
   -luser32 -lgdi32 -lshell32 -lole32 -luuid \
   -lcomctl32 -ladvapi32
 ```
-
-Проверьте, что все файлы, на которые ссылаются ресурсные скрипты (например, `app.ico` и EXE приложения, встраиваемый установщиком), существуют по ожидаемым путям.
 
 ### Что означает статическая сборка
 
