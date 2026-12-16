@@ -1,86 +1,199 @@
 <div align="center">
-  <img src="assets/app.png" alt="NotificationsYou3 Logo" width="330" />
-  <p><b>A fast, lightweight replacement for standard Windows notifications in the style of Material You 3.</b></p>
-  <p>Replaces default system banners with clean, animated cards without slowing down your PC.</p>
+  <img src="assets/app.png" alt="NotificationsYou3 logo" width="300" />
+  <h1>NotificationsYou3</h1>
+  <p><strong>A lightweight native Windows notification replacement with a Material You 3-inspired interface.</strong></p>
+  <p>Custom notification cards, appearance settings and animated transitions — built with C++17 and Windows APIs.</p>
 </div>
 
+<p align="center">
+  <img src="assets/preview.png" alt="NotificationsYou3 preview" width="760" />
+</p>
+
 > [!NOTE]
-> Currently, the application interface is only available in Russian. English localization will be added in update **1.1**.
+> The application interface is currently available in Russian.
 
----
+## Features
 
-## About the project
-NotificationsYou3 replaces standard Windows toast notifications with clean, modern banners featuring smooth animations and soft shadows. The app is written from scratch in pure C++17 using native Windows APIs (Direct2D and DirectWrite), so it runs silently in the background with almost zero impact on RAM or CPU.
-
-## Key features
-* **Material You 3 aesthetic:** Clean modern design with smooth fade/slide transitions and native font rendering.
-* **Lightweight and fast:** No Electron, .NET, or heavy frameworks — just a small standalone executable.
-* **One-click setup:** Includes a custom GUI installer (`NotificationsYou3_Setup.exe`) that handles installation, autostart, and hiding default Windows banners automatically.
-
-## Roadmap / Upcoming updates
-* **Version 1.1:** A built-in settings menu will be added, allowing you to customize notification colors, animation styles, and screen position, along with English language support.
-
-## Screenshots
-![Notifications Preview](assets/preview.png)
+- Native Windows application written in C++17.
+- Material You 3-inspired appearance with dark and light themes.
+- Optional Glass styling and glow effects.
+- Rounded or square notification cards.
+- Full-perimeter or left-side accent border.
+- Classic, Drop and Mixed notification animations.
+- Optional handling of standard Windows notification banners.
+- Lightweight implementation using Win32, Direct2D and DirectWrite.
 
 ## Installation
-1. Open the **[Releases](../../releases)** page.
-2. Download the latest `NotificationsYou3_Setup.exe`.
-3. Run the installer, choose a folder, and click **Install**.
 
-## Building from source (MSYS2 / MinGW-w64)
-1. Install [MSYS2](https://msys2.org) along with the `mingw-w64-ucrt-x86_64-toolchain` package.
-2. Open the **MSYS2 UCRT64** terminal inside the project directory and run:
+1. Open [Releases](../../releases).
+2. Download the latest `NotificationsYou3_Setup.exe`.
+3. Run the installer and follow its instructions.
+
+Only download binaries published in this repository's Releases.
+
+## Build from source — MSYS2 UCRT64
+
+### Requirements
+
+- Windows 10/11.
+- [MSYS2](https://www.msys2.org/).
+- The **UCRT64** environment.
+- MinGW-w64 GCC toolchain.
+
+Open the **MSYS2 UCRT64** terminal and update/install the toolchain:
+
 ```bash
-windres app.rc -O coff -o app.res
-g++ -static -O3 -std=c++17 -DUNICODE -D_UNICODE -mwindows NotificationsYou3.cpp app.res -o NotificationsYou3.exe -luser32 -lgdi32 -lshell32 -lole32 -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
-windres installer.rc -O coff -o installer.res
-g++ -static -O3 -std=c++17 -DUNICODE -D_UNICODE -mwindows installer.cpp installer.res -o NotificationsYou3_Setup.exe -luser32 -lgdi32 -lshell32 -lole32 -luuid -lcomctl32 -ladvapi32
+pacman -Syu
+pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
 ```
 
-## Author
-Created by **Lorkken**
+If MSYS2 asks you to close the terminal during the update, reopen UCRT64 and run the update command again.
 
----
+### Build the main application
+
+Run these commands from the project root, where `NotificationsYou3.cpp` and `app.rc` are located:
+
+```bash
+windres app.rc -O coff -o app.res
+
+g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
+  -DUNICODE -D_UNICODE -mwindows \
+  NotificationsYou3.cpp app.res \
+  -o NotificationsYou3.exe \
+  -luser32 -lgdi32 -lshell32 -lole32 \
+  -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
+```
+
+### Build the installer
+
+Build the main application first. The installer resource script may embed the application executable, so its resource compilation must happen after `NotificationsYou3.exe` exists.
+
+```bash
+windres installer.rc -O coff -o installer.res
+
+g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
+  -DUNICODE -D_UNICODE -mwindows \
+  installer.cpp installer.res \
+  -o NotificationsYou3_Setup.exe \
+  -luser32 -lgdi32 -lshell32 -lole32 -luuid \
+  -lcomctl32 -ladvapi32
+```
+
+Make sure the resource scripts' referenced files (for example, `app.ico` and the application executable embedded by the installer) exist at the paths expected by the scripts.
+
+### Static linking notes
+
+The `-static`, `-static-libgcc` and `-static-libstdc++` flags statically link the available MinGW/GCC runtime libraries. Windows system APIs and components such as Win32, Direct2D and DirectWrite remain Windows-provided DLL dependencies; they are not bundled into the executable.
+
+### Verify the build
+
+```bash
+file NotificationsYou3.exe NotificationsYou3_Setup.exe
+```
+
+Test both executables on Windows before publishing a release.
+
+## Repository hygiene
+
+Generated object/resource files and local build outputs should generally not be committed. The repository's `.gitignore` excludes common MSYS2/MinGW build artifacts.
+
+## Author
+
+Created by **Lorkken**.
+
 ---
 
 <div align="center">
-  <h1>NotificationsYou3 (Русский)</h1>
-  <p><b>Быстрая и лёгкая замена стандартных уведомлений Windows в стиле Material You 3.</b></p>
-  <p>Меняет обычные системные баннеры на аккуратные анимированные карточки и почти не тратит ресурсы ПК.</p>
+  <h1>NotificationsYou3 — Русский</h1>
+  <p><strong>Лёгкая нативная замена стандартных уведомлений Windows с интерфейсом в стиле Material You 3.</strong></p>
+  <p>Настройка внешнего вида уведомлений, эффектов и анимаций. C++17, Win32, Direct2D и DirectWrite.</p>
 </div>
 
-> [!NOTE]
-> На данный момент интерфейс программы доступен только на русском языке. Поддержка других языков (включая английский) появится в обновлении **1.1**.
+## Возможности
 
-## О проекте
-NotificationsYou3 заменяет обычные системные уведомления Windows на аккуратные современные баннеры с плавной анимацией и мягкими тенями. Программа написана с нуля на чистом C++17 с использованием стандартных компонентов Windows (Direct2D и DirectWrite), поэтому работает в фоне незаметно и почти не расходует оперативную память и процессор.
-
-## Основные возможности
-* **Стиль Material You 3:** Лаконичный современный дизайн с плавным появлением и чётким рендерингом шрифтов.
-* **Минимальная нагрузка:** Никаких тяжёлых движков вроде Electron или .NET — только компактный нативный `.exe`.
-* **Простая установка:** В комплекте идёт собственный графический установщик (`NotificationsYou3_Setup.exe`), который сам скопирует файлы, добавит программу в автозапуск и отключит стандартные уведомления Windows.
-
-## Планы и обновления
-* **Версия 1.1:** Будет добавлено окно настроек уведомлений (можно будет менять цвет, тип анимации и расположение баннеров на экране), а также поддержка английского языка.
-
-## Скриншоты
-![Превью уведомлений](assets/preview.png)
+- Нативное приложение Windows на C++17.
+- Интерфейс в стиле Material You 3 с тёмной и светлой темами.
+- Стеклянное оформление Glass и эффект свечения.
+- Скруглённая или квадратная форма уведомлений.
+- Обводка по периметру или только слева.
+- Три варианта анимации: классическая, капля и смешанная.
+- Настройка отображения стандартных баннеров Windows.
+- Низкая нагрузка благодаря использованию Win32, Direct2D и DirectWrite.
 
 ## Установка
-1. Перейдите в раздел **[Releases](../../releases)**.
-2. Скачайте актуальный файл `NotificationsYou3_Setup.exe`.
-3. Запустите установщик, выберите папку и нажмите **«Установить»**.
 
-## Сборка из исходного кода (MSYS2 / MinGW-w64)
-1. Установите [MSYS2](https://msys2.org) и пакет компилятора `mingw-w64-ucrt-x86_64-toolchain`.
-2. Откройте терминал **MSYS2 UCRT64** в папке с исходниками и выполните:
+1. Перейдите в раздел [Releases](../../releases).
+2. Скачайте последнюю версию `NotificationsYou3_Setup.exe`.
+3. Запустите установщик и следуйте инструкциям.
+
+Скачивайте исполняемые файлы только из Releases этого репозитория.
+
+## Сборка из исходного кода — MSYS2 UCRT64
+
+### Требования
+
+- Windows 10/11.
+- [MSYS2](https://www.msys2.org/).
+- Среда **UCRT64**.
+- Компилятор MinGW-w64 GCC.
+
+Откройте терминал **MSYS2 UCRT64**, обновите пакеты и установите компилятор:
+
 ```bash
-windres app.rc -O coff -o app.res
-g++ -static -O3 -std=c++17 -DUNICODE -D_UNICODE -mwindows NotificationsYou3.cpp app.res -o NotificationsYou3.exe -luser32 -lgdi32 -lshell32 -lole32 -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
-windres installer.rc -O coff -o installer.res
-g++ -static -O3 -std=c++17 -DUNICODE -D_UNICODE -mwindows installer.cpp installer.res -o NotificationsYou3_Setup.exe -luser32 -lgdi32 -lshell32 -lole32 -luuid -lcomctl32 -ladvapi32
+pacman -Syu
+pacman -S --needed mingw-w64-ucrt-x86_64-toolchain
 ```
 
+Если MSYS2 попросит закрыть терминал во время обновления, откройте UCRT64 заново и повторите обновление.
+
+### Сборка основного приложения
+
+Выполняйте команды из корневой папки проекта, где находятся `NotificationsYou3.cpp` и `app.rc`:
+
+```bash
+windres app.rc -O coff -o app.res
+
+g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
+  -DUNICODE -D_UNICODE -mwindows \
+  NotificationsYou3.cpp app.res \
+  -o NotificationsYou3.exe \
+  -luser32 -lgdi32 -lshell32 -lole32 \
+  -ld2d1 -ldwrite -lwindowscodecs -ladvapi32
+```
+
+### Сборка установщика
+
+Сначала соберите основное приложение. Ресурсный скрипт установщика может встраивать EXE приложения, поэтому компилировать ресурсы установщика нужно после появления `NotificationsYou3.exe`.
+
+```bash
+windres installer.rc -O coff -o installer.res
+
+g++ -static -static-libgcc -static-libstdc++ -O3 -std=c++17 \
+  -DUNICODE -D_UNICODE -mwindows \
+  installer.cpp installer.res \
+  -o NotificationsYou3_Setup.exe \
+  -luser32 -lgdi32 -lshell32 -lole32 -luuid \
+  -lcomctl32 -ladvapi32
+```
+
+Проверьте, что все файлы, на которые ссылаются ресурсные скрипты (например, `app.ico` и EXE приложения, встраиваемый установщиком), существуют по ожидаемым путям.
+
+### Что означает статическая сборка
+
+Флаги `-static`, `-static-libgcc` и `-static-libstdc++` статически подключают доступные библиотеки MinGW/GCC и C++ runtime. Системные API и компоненты Windows, включая Win32, Direct2D и DirectWrite, остаются DLL-зависимостями самой Windows и не встраиваются в EXE.
+
+### Проверка результата
+
+```bash
+file NotificationsYou3.exe NotificationsYou3_Setup.exe
+```
+
+Перед публикацией проверьте оба EXE на Windows.
+
+## Файлы сборки
+
+Временные объектные файлы, ресурсы и локальные EXE обычно не нужно добавлять в Git. Файл `.gitignore` исключает распространённые артефакты сборки MSYS2/MinGW.
+
 ## Автор
-Разработано **Lorkken**
+
+Разработано **Lorkken**.
