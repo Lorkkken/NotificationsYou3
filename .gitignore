@@ -1,0 +1,27 @@
+# MSYS2 / MinGW build artifacts
+*.o
+*.obj
+*.res
+*.a
+*.lib
+*.dll
+*.pdb
+*.ilk
+*.pch
+
+# Local executables (publish release binaries through GitHub Releases)
+NotificationsYou3.exe
+NotificationsYou3_Setup.exe
+*.exe
+
+# IDE and editor files
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
