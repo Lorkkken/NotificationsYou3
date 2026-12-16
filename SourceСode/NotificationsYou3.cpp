@@ -383,7 +383,7 @@ static void DrawGlassBackdropGlow(
         center, D2D1_POINT_2F{ 0.0f, 0.0f }, radiusX, radiusY
     };
     ID2D1RadialGradientBrush* glow = nullptr;
-    if (SUCCEEDED(rt->CreateRadialGradientBrush(&props, gsc, &glow)) && glow) {
+    if (SUCCEEDED(rt->CreateRadialGradientBrush(props, gsc, &glow)) && glow) {
         D2D1_ELLIPSE ellipse{ center, radiusX, radiusY };
         rt->FillEllipse(&ellipse, glow);
         glow->Release();
@@ -1442,7 +1442,7 @@ void SettingsWindow::Render() {
                     D2D1_POINT_2F{ 0.0f, 0.0f }, D2D1_POINT_2F{ 0.0f, 74.0f }
                 };
                 ID2D1LinearGradientBrush* headerBrush = nullptr;
-                if (SUCCEEDED(rt_->CreateLinearGradientBrush(&headerProps, headerGsc, &headerBrush)) && headerBrush) {
+                if (SUCCEEDED(rt_->CreateLinearGradientBrush(headerProps, headerGsc, &headerBrush)) && headerBrush) {
                     rt_->FillRectangle(&hdrRc, headerBrush);
                     headerBrush->Release();
                 }
