@@ -4,6 +4,9 @@
   <p>Replaces default system banners with clean, animated cards without slowing down your PC.</p>
 </div>
 
+> [!NOTE]
+> Currently, the application interface is only available in Russian. English localization will be added in update **1.1**.
+
 ---
 
 ## About the project
@@ -15,7 +18,7 @@ NotificationsYou3 replaces standard Windows toast notifications with clean, mode
 * **One-click setup:** Includes a custom GUI installer (`NotificationsYou3_Setup.exe`) that handles installation, autostart, and hiding default Windows banners automatically.
 
 ## Roadmap / Upcoming updates
-* **Version 1.1:** A built-in settings menu will be added, allowing you to customize notification colors, animation styles, and screen position.
+* **Version 1.1:** A built-in settings menu will be added, allowing you to customize notification colors, animation styles, and screen position, along with English language support.
 
 ## Screenshots
 ![Notifications Preview](assets/preview.png)
@@ -42,10 +45,13 @@ Created by **Lorkken**
 ---
 
 <div align="center">
-  <h1>NotificationsYou3(Русский)</h1>
+  <h1>NotificationsYou3 (Русский)</h1>
   <p><b>Быстрая и лёгкая замена стандартных уведомлений Windows в стиле Material You 3.</b></p>
   <p>Меняет обычные системные баннеры на аккуратные анимированные карточки и почти не тратит ресурсы ПК.</p>
 </div>
+
+> [!NOTE]
+> На данный момент интерфейс программы доступен только на русском языке. Поддержка других языков (включая английский) появится в обновлении **1.1**.
 
 ## О проекте
 NotificationsYou3 заменяет обычные системные уведомления Windows на аккуратные современные баннеры с плавной анимацией и мягкими тенями. Программа написана с нуля на чистом C++17 с использованием стандартных компонентов Windows (Direct2D и DirectWrite), поэтому работает в фоне незаметно и почти не расходует оперативную память и процессор.
@@ -56,7 +62,7 @@ NotificationsYou3 заменяет обычные системные уведо�
 * **Простая установка:** В комплекте идёт собственный графический установщик (`NotificationsYou3_Setup.exe`), который сам скопирует файлы, добавит программу в автозапуск и отключит стандартные уведомления Windows.
 
 ## Планы и обновления
-* **Версия 1.1:** Будет добавлено окно настроек уведомлений — можно будет менять цвет, тип анимации и расположение баннеров на экране.
+* **Версия 1.1:** Будет добавлено окно настроек уведомлений (можно будет менять цвет, тип анимации и расположение баннеров на экране), а также поддержка английского языка.
 
 ## Скриншоты
 ![Превью уведомлений](assets/preview.png)
