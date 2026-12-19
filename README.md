@@ -20,8 +20,15 @@
 - Rounded or square notification cards.
 - Full-perimeter or left-side accent border.
 - Classic, Drop and Mixed notification animations.
+- Click a notification to switch to or open the source application (including apps minimized to the tray).
 - Optional handling of standard Windows notification banners.
 - Lightweight implementation using Win32, Direct2D and DirectWrite.
+
+## What's New in v1.2.1
+
+- **Click to open app** — left-clicking a notification card switches to or activates the corresponding application; clicking the close button (`×`) or right-clicking only dismisses the notification.
+- **Tray app wake-up** — apps minimized to the system tray (such as Discord, Steam, Telegram and Spotify) are properly woken via AUMID activation (`IApplicationActivationManager` / `shell:AppsFolder`) or single-instance executable relaunch instead of just forcing a hidden window visible.
+- **Version bump** — updated application and installer version strings to `1.2.1`.
 
 ## Installation
 
@@ -139,8 +146,15 @@ Created by **Lorkken**.
 - Скруглённая или квадратная форма уведомлений.
 - Обводка по периметру или только слева.
 - Три варианта анимации: классическая, капля и смешанная.
+- Переход в приложение по клику на уведомление (включая программы, свёрнутые в трей).
 - Настройка отображения стандартных баннеров Windows.
 - Низкая нагрузка благодаря использованию Win32, Direct2D и DirectWrite.
+
+## Что нового в v1.2.1
+
+- **Переход в приложение по клику** — левый клик по карточке уведомления переключает на соответствующую программу или запускает её; клик по кнопке `×` и правый клик по-прежнему только закрывают уведомление.
+- **Корректное пробуждение из трея** — программы, свёрнутые в трей (например, Discord, Steam, Telegram и Spotify), сначала активируются по `primaryId` (`IApplicationActivationManager` / `shell:AppsFolder`) или через повторный запуск их `.exe`, чтобы окно не открывалось в «зависшем» состоянии.
+- **Обновление версии** — версия приложения и установщика обновлена до `1.2.1`.
 
 ## Установка
 
