@@ -37,7 +37,7 @@
 // Версия, автор и конфигурация
 // =============================================================================
 static constexpr const wchar_t* APP_NAME    = L"NotificationsYou3";
-static constexpr const wchar_t* APP_VERSION = L"1.1";
+static constexpr const wchar_t* APP_VERSION = L"1.2.1";
 static constexpr const wchar_t* APP_AUTHOR  = L"Lorkken";
 
 static constexpr double DEFAULT_DURATION_MS = 5000.0;
@@ -69,7 +69,7 @@ enum MenuCmd : UINT {
 };
 
 // =============================================================================
-// Настройки v1.1 (реестр HKCU\Software\NotificationsYou3)
+// Настройки v1.2.1 (реестр HKCU\Software\NotificationsYou3)
 // =============================================================================
 enum class DesignStyle : int { MaterialYou3 = 0, Glass = 1 };
 enum class GlowMode    : int { Normal = 0, Glow = 1 };
@@ -1465,7 +1465,7 @@ void SettingsWindow::Render() {
         }
         brush_->SetColor(ColorFromRgb(0x94B4E6, 1.0f));
         if (fmtSub_) {
-            const wchar_t* sub = L"\x041D\x0430\x0441\x0442\x0440\x043E\x0439\x043A\x0438 \x2022 v1.1 \x2022 \x0410\x0432\x0442\x043E\x0440: Lorkken";
+            const wchar_t* sub = L"\x041D\x0430\x0441\x0442\x0440\x043E\x0439\x043A\x0438 \x2022 v1.2.1 \x2022 \x0410\x0432\x0442\x043E\x0440: Lorkken";
             D2D1_RECT_F sr{ 22.0f, 42.0f, 330.0f, 64.0f };
             rt_->DrawText(sub, static_cast<UINT32>(wcslen(sub)), fmtSub_, &sr, brush_, D2D1_DRAW_TEXT_OPTIONS_CLIP);
         }
@@ -1658,7 +1658,7 @@ void SettingsWindow::HandleClick(float xDip, float yDip) {
         if (mgr_) {
             mgr_->ApplySettings(draft, true);
             mgr_->Push(NotificationItem{
-                L"NotificationsYou3 v1.1",
+                L"NotificationsYou3 v1.2.1",
                 L"\x041F\x0440\x043E\x0432\x0435\x0440\x043A\x0430 \x0432\x044B\x0431\x0440\x0430\x043D\x043D\x044B\x0445 \x043D\x0430\x0441\x0442\x0440\x043E\x0435\x043A \x0438 \x0430\x043D\x0438\x043C\x0430\x0446\x0438\x0438 (\x0430\x0432\x0442\x043E\x0440: Lorkken).",
                 *FindThemeByKey(L"discord"),
                 L"Discord",
@@ -1929,7 +1929,7 @@ void NotificationManager::SetupTrayIcon() {
     nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     nid.uCallbackMessage = WM_TRAYICON;
     nid.hIcon = trayIcon;
-    wcsncpy_s(nid.szTip, L"NotificationsYou3 v1.1 (by Lorkken)", _TRUNCATE);
+    wcsncpy_s(nid.szTip, L"NotificationsYou3 v1.2.1 (by Lorkken)", _TRUNCATE);
     Shell_NotifyIconW(NIM_ADD, &nid);
 }
 
@@ -1997,7 +1997,7 @@ LRESULT CALLBACK NotificationManager::ManagerWndProc(HWND h, UINT msg, WPARAM wP
             self->Push(NotificationItem{ L"\x041C\x0430\x0440\x0438\x044F", L"\x0421\x043A\x0438\x043D\x0443\x043B\x0430 \x0430\x0440\x0445\x0438\x0432 \x0441 \x043C\x0430\x043A\x0435\x0442\x0430\x043C\x0438, \x043F\x043E\x0441\x043C\x043E\x0442\x0440\x0438 \x043A\x0430\x043A \x0431\x0443\x0434\x0435\x0442 \x0432\x0440\x0435\x043C\x044F \xD83D\xDE42", *FindThemeByKey(L"telegram"), L"Telegram", L"" }, false);
             break;
         case CMD_TEST_FIREFOX:
-            self->Push(NotificationItem{ L"\x0417\x0430\x0433\x0440\x0443\x0437\x043A\x0430 \x0437\x0430\x0432\x0435\x0440\x0448\x0435\x043D\x0430", L"\x0424\x0430\x0439\x043B notificationsyou3-v1.1.zip \x0443\x0441\x043F\x0435\x0448\x043D\x043E \x0441\x043A\x0430\x0447\x0430\x043D.", *FindThemeByKey(L"firefox"), L"Firefox", L"" }, false);
+            self->Push(NotificationItem{ L"\x0417\x0430\x0433\x0440\x0443\x0437\x043A\x0430 \x0437\x0430\x0432\x0435\x0440\x0448\x0435\x043D\x0430", L"\x0424\x0430\x0439\x043B notificationsyou3-v1.2.1.zip \x0443\x0441\x043F\x0435\x0448\x043D\x043E \x0441\x043A\x0430\x0447\x0430\x043D.", *FindThemeByKey(L"firefox"), L"Firefox", L"" }, false);
             break;
         case CMD_TEST_SPOTIFY:
             self->Push(NotificationItem{ L"\x0421\x0435\x0439\x0447\x0430\x0441 \x0438\x0433\x0440\x0430\x0435\x0442", L"M83 \x2014 Midnight City \x2022 Hurry Up, We're Dreaming", *FindThemeByKey(L"spotify"), L"Spotify", L"" }, false);
@@ -2753,6 +2753,296 @@ void NotificationCard::PresentOnly(float opacity) {
     UpdateLayeredWindow(hwnd, nullptr, &ptDst, nullptr, nullptr, nullptr, 0, &bf, ULW_ALPHA);
 }
 
+// =============================================================================
+// Переход в приложение при клике на уведомление
+// =============================================================================
+struct INotifAppActivationManager : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE ActivateApplication(
+        LPCWSTR appUserModelId,
+        LPCWSTR arguments,
+        DWORD options,
+        DWORD* processId
+    ) = 0;
+};
+
+static const GUID kClsidAppActivationManager = {
+    0x45ba127d, 0x10a8, 0x46ea, { 0x8a, 0xb7, 0x56, 0xea, 0x90, 0x78, 0x94, 0x3c }
+};
+static const GUID kIidAppActivationManager = {
+    0x2e941141, 0x7f97, 0x4756, { 0xba, 0x1d, 0x9d, 0xec, 0xde, 0x89, 0x4a, 0x3d }
+};
+
+static std::wstring GetProcessExePath(DWORD pid) {
+    if (!pid) return L"";
+    HANDLE hProc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!hProc) return L"";
+    wchar_t pathBuf[MAX_PATH]{};
+    DWORD sz = MAX_PATH;
+    std::wstring res;
+    if (QueryFullProcessImageNameW(hProc, 0, pathBuf, &sz) && sz > 0) {
+        res.assign(pathBuf, sz);
+    }
+    CloseHandle(hProc);
+    return res;
+}
+
+static std::wstring ExeBaseLowerFromPath(const std::wstring& full) {
+    if (full.empty()) return L"";
+    size_t slash = full.find_last_of(L"\\/");
+    std::wstring name = (slash != std::wstring::npos) ? full.substr(slash + 1) : full;
+    if (name.size() > 4 && ToLower(name.substr(name.size() - 4)) == L".exe") {
+        name.resize(name.size() - 4);
+    }
+    return ToLower(name);
+}
+
+static std::wstring GetProcessExeBaseLower(DWORD pid) {
+    return ExeBaseLowerFromPath(GetProcessExePath(pid));
+}
+
+static bool IsGenericAppToken(const std::wstring& tok) {
+    static const wchar_t* kSkip[] = {
+        L"com", L"org", L"net", L"app", L"apps", L"exe", L"win", L"windows",
+        L"microsoft", L"squirrel", L"desktop", L"client", L"package",
+        L"system", L"product", L"notification", L"notifications"
+    };
+    for (const wchar_t* s : kSkip) {
+        if (tok == s) return true;
+    }
+    return false;
+}
+
+static void AddUniqueCandidate(std::vector<std::wstring>& out, const std::wstring& raw) {
+    std::wstring low = ToLower(raw);
+    if (low.empty()) return;
+    if (std::find(out.begin(), out.end(), low) == out.end()) out.push_back(std::move(low));
+}
+
+static std::vector<std::wstring> BuildAppMatchCandidates(const NotificationItem& item, std::wstring& outPrimaryBase) {
+    std::vector<std::wstring> cands;
+    outPrimaryBase.clear();
+
+    std::wstring pidLow = ToLower(item.primaryId);
+    if (!pidLow.empty()) {
+        size_t bang = pidLow.find(L'!');
+        std::wstring base = (bang != std::wstring::npos) ? pidLow.substr(0, bang) : pidLow;
+        size_t slash = base.find_last_of(L"\\/");
+        if (slash != std::wstring::npos) base = base.substr(slash + 1);
+        if (base.size() > 4 && base.substr(base.size() - 4) == L".exe") base.resize(base.size() - 4);
+        if (base.size() >= 3 && !IsGenericAppToken(base)) {
+            outPrimaryBase = base;
+            AddUniqueCandidate(cands, base);
+        }
+
+        for (const auto& ka : kKnownAumids) {
+            if (pidLow.find(ka.first) != std::wstring::npos) {
+                AddUniqueCandidate(cands, ka.second);
+            }
+        }
+    }
+
+    std::wstring combined = pidLow + L" " + ToLower(item.appLabel) + L" " + ToLower(item.theme.displayName);
+    for (const auto& kv : kAppThemes) {
+        if (wcscmp(kv.first, L"system") == 0) continue;
+        if (combined.find(kv.first) != std::wstring::npos) {
+            if (wcscmp(kv.first, L"vscode") == 0) AddUniqueCandidate(cands, L"code");
+            else AddUniqueCandidate(cands, kv.first);
+        }
+    }
+
+    if (!pidLow.empty()) {
+        size_t bang = pidLow.find(L'!');
+        std::wstring beforeBang = (bang != std::wstring::npos) ? pidLow.substr(0, bang) : pidLow;
+        std::wstring tok;
+        for (size_t i = 0; i <= beforeBang.size(); ++i) {
+            wchar_t ch = (i < beforeBang.size()) ? beforeBang[i] : L'.';
+            if (std::iswalnum(ch)) {
+                tok.push_back(ch);
+            } else {
+                if (tok.size() >= 4 && !IsGenericAppToken(tok)) AddUniqueCandidate(cands, tok);
+                tok.clear();
+            }
+        }
+    }
+
+    return cands;
+}
+
+struct ChildPidLookup {
+    DWORD parentPid = 0;
+    std::wstring foundExeBase;
+};
+
+static BOOL CALLBACK FindHostedChildExeProc(HWND child, LPARAM lParam) {
+    auto* ctx = reinterpret_cast<ChildPidLookup*>(lParam);
+    DWORD childPid = 0;
+    GetWindowThreadProcessId(child, &childPid);
+    if (childPid && childPid != ctx->parentPid) {
+        std::wstring base = GetProcessExeBaseLower(childPid);
+        if (!base.empty() && base != L"applicationframehost") {
+            ctx->foundExeBase = std::move(base);
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+struct WindowSearchCtx {
+    DWORD selfPid = 0;
+    std::wstring primaryBase;
+    std::vector<std::wstring> cands;
+    std::wstring appLabelLow;
+    std::wstring themeNameLow;
+    HWND bestHwnd = nullptr;
+    int bestScore = 0;
+    HWND bestHiddenHwnd = nullptr;
+    int bestHiddenScore = 0;
+    std::wstring bestHiddenExePath;
+};
+
+static BOOL CALLBACK FindAppWindowProc(HWND hwnd, LPARAM lParam) {
+    auto* ctx = reinterpret_cast<WindowSearchCtx*>(lParam);
+    const bool visible = (IsWindowVisible(hwnd) != FALSE);
+
+    LONG_PTR exStyle = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+    if ((exStyle & WS_EX_TOOLWINDOW) && !(exStyle & WS_EX_APPWINDOW)) return TRUE;
+    if (GetWindow(hwnd, GW_OWNER) && !(exStyle & WS_EX_APPWINDOW)) return TRUE;
+
+    int titleLen = GetWindowTextLengthW(hwnd);
+    if (titleLen <= 0) return TRUE;
+
+    DWORD pid = 0;
+    GetWindowThreadProcessId(hwnd, &pid);
+    if (!pid || pid == ctx->selfPid) return TRUE;
+
+    std::wstring exePath = GetProcessExePath(pid);
+    std::wstring exeBase = ExeBaseLowerFromPath(exePath);
+    if (exeBase == L"applicationframehost") {
+        ChildPidLookup lookup{ pid, L"" };
+        EnumChildWindows(hwnd, FindHostedChildExeProc, reinterpret_cast<LPARAM>(&lookup));
+        if (!lookup.foundExeBase.empty()) exeBase = std::move(lookup.foundExeBase);
+    }
+
+    int score = 0;
+    for (const auto& c : ctx->cands) {
+        if (exeBase == c) {
+            score = std::max(score, (c == ctx->primaryBase) ? 95 : 100);
+        } else if (c.size() >= 4 && exeBase.find(c) != std::wstring::npos) {
+            score = std::max(score, 70);
+        }
+    }
+
+    if (visible && score < 40) {
+        std::wstring title(static_cast<size_t>(titleLen) + 1, L'\0');
+        int copied = GetWindowTextW(hwnd, &title[0], titleLen + 1);
+        title.resize(copied > 0 ? static_cast<size_t>(copied) : 0);
+        std::wstring titleLow = ToLower(title);
+        if (ctx->appLabelLow.size() >= 3 && ctx->appLabelLow != L"windows" &&
+            ctx->appLabelLow != L"windows 10/11" && titleLow.find(ctx->appLabelLow) != std::wstring::npos) {
+            score = std::max(score, 40);
+        } else if (ctx->themeNameLow.size() >= 3 && ctx->themeNameLow != L"windows" &&
+                   titleLow.find(ctx->themeNameLow) != std::wstring::npos) {
+            score = std::max(score, 40);
+        }
+    }
+
+    if (visible) {
+        if (score > 0 && !IsIconic(hwnd)) score += 5;
+        if (score > ctx->bestScore) {
+            ctx->bestScore = score;
+            ctx->bestHwnd = hwnd;
+        }
+    } else if (score >= 70) {
+        if (score > ctx->bestHiddenScore) {
+            ctx->bestHiddenScore = score;
+            ctx->bestHiddenHwnd = hwnd;
+            ctx->bestHiddenExePath = std::move(exePath);
+        }
+    }
+    return TRUE;
+}
+
+static void ForceForegroundWindow(HWND target) {
+    if (!target || !IsWindow(target)) return;
+    if (!IsWindowVisible(target)) ShowWindow(target, SW_SHOW);
+    if (IsIconic(target)) ShowWindow(target, SW_RESTORE);
+
+    HWND fg = GetForegroundWindow();
+    DWORD fgThread = fg ? GetWindowThreadProcessId(fg, nullptr) : 0;
+    DWORD curThread = GetCurrentThreadId();
+    DWORD targetThread = GetWindowThreadProcessId(target, nullptr);
+
+    if (fgThread && fgThread != curThread) AttachThreadInput(curThread, fgThread, TRUE);
+    if (targetThread && targetThread != curThread && targetThread != fgThread) AttachThreadInput(curThread, targetThread, TRUE);
+
+    AllowSetForegroundWindow(ASFW_ANY);
+    BringWindowToTop(target);
+    SetForegroundWindow(target);
+
+    if (targetThread && targetThread != curThread && targetThread != fgThread) AttachThreadInput(curThread, targetThread, FALSE);
+    if (fgThread && fgThread != curThread) AttachThreadInput(curThread, fgThread, FALSE);
+}
+
+static bool ActivateAppByPrimaryId(const std::wstring& primaryId) {
+    if (primaryId.empty()) return false;
+
+    if (GetFileAttributesW(primaryId.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        HINSTANCE r = ShellExecuteW(nullptr, L"open", primaryId.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        return reinterpret_cast<intptr_t>(r) > 32;
+    }
+
+    INotifAppActivationManager* aam = nullptr;
+    HRESULT hr = CoCreateInstance(
+        kClsidAppActivationManager,
+        nullptr,
+        CLSCTX_LOCAL_SERVER,
+        kIidAppActivationManager,
+        reinterpret_cast<void**>(&aam)
+    );
+    if (SUCCEEDED(hr) && aam) {
+        DWORD pid = 0;
+        hr = aam->ActivateApplication(primaryId.c_str(), nullptr, 0, &pid);
+        aam->Release();
+        if (SUCCEEDED(hr)) return true;
+    }
+
+    std::wstring appsFolderTarget = L"shell:AppsFolder\\" + primaryId;
+    HINSTANCE r = ShellExecuteW(nullptr, L"open", appsFolderTarget.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    return reinterpret_cast<intptr_t>(r) > 32;
+}
+
+static void ActivateNotificationApp(const NotificationItem& item) {
+    if (item.primaryId.empty() &&
+        (item.title == L"NotificationsYou3 v1.2.1" || item.appLabel == L"Windows 10/11")) {
+        return;
+    }
+
+    WindowSearchCtx ctx{};
+    ctx.selfPid = GetCurrentProcessId();
+    ctx.cands = BuildAppMatchCandidates(item, ctx.primaryBase);
+    ctx.appLabelLow = ToLower(item.appLabel);
+    ctx.themeNameLow = ToLower(item.theme.displayName);
+
+    EnumWindows(FindAppWindowProc, reinterpret_cast<LPARAM>(&ctx));
+    if (ctx.bestHwnd) {
+        ForceForegroundWindow(ctx.bestHwnd);
+        return;
+    }
+
+    if (!item.primaryId.empty() && ActivateAppByPrimaryId(item.primaryId)) {
+        return;
+    }
+
+    if (!ctx.bestHiddenExePath.empty()) {
+        HINSTANCE r = ShellExecuteW(nullptr, L"open", ctx.bestHiddenExePath.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        if (reinterpret_cast<intptr_t>(r) > 32) return;
+    }
+
+    if (ctx.bestHiddenHwnd) {
+        ForceForegroundWindow(ctx.bestHiddenHwnd);
+    }
+}
+
 LRESULT CALLBACK NotificationCard::WndProc(HWND h, UINT msg, WPARAM wParam, LPARAM lParam) {
     auto* card = reinterpret_cast<NotificationCard*>(GetWindowLongPtrW(h, GWLP_USERDATA));
     if (msg == WM_NCCREATE) {
@@ -2786,7 +3076,19 @@ LRESULT CALLBACK NotificationCard::WndProc(HWND h, UINT msg, WPARAM wParam, LPAR
     case WM_MOUSELEAVE:
         card->isHovered = false; card->isCloseBtnHovered = false;
         return 0;
-    case WM_LBUTTONUP:
+    case WM_LBUTTONUP: {
+        if (!card->isClosing && !card->isShattering_) {
+            float mx = static_cast<float>(static_cast<short>(LOWORD(lParam))) / card->scale;
+            float my = static_cast<float>(static_cast<short>(HIWORD(lParam))) / card->scale;
+            D2D1_RECT_F cr = card->CloseBtnRectDip();
+            bool onClose = (mx >= cr.left && mx <= cr.right && my >= cr.top && my <= cr.bottom);
+            if (!onClose) {
+                ActivateNotificationApp(card->item);
+            }
+        }
+        card->StartDismiss();
+        return 0;
+    }
     case WM_RBUTTONUP:
         card->StartDismiss();
         return 0;
@@ -2843,8 +3145,8 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     };
 
     manager.Push(NotificationItem{
-        L"NotificationsYou3 v1.1",
-        L"\x0412\x0441\x0435 \x0444\x0443\x043D\x043A\x0446\x0438\x0438 v1.1 \x0433\x043E\x0442\x043E\x0432\x044B! \x0410\x0432\x0442\x043E\x0440: Lorkken.",
+        L"NotificationsYou3 v1.2.1",
+        L"\x0412\x0441\x0435 \x0444\x0443\x043D\x043A\x0446\x0438\x0438 v1.2.1 \x0433\x043E\x0442\x043E\x0432\x044B! \x0410\x0432\x0442\x043E\x0440: Lorkken.",
         *FindThemeByKey(L"system"),
         L"Windows 10/11",
         L""

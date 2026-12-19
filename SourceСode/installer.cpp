@@ -20,7 +20,7 @@
 #include <vector>
 
 static const wchar_t* kAppName        = L"NotificationsYou3";
-static const wchar_t* kAppVersion     = L"1.1";
+static const wchar_t* kAppVersion     = L"1.2.1";
 static const wchar_t* kAppAuthor      = L"Lorkken";
 static const wchar_t* kExeFileName    = L"NotificationsYou3.exe";
 static const wchar_t* kUninstFileName = L"Uninstall.exe";
@@ -411,7 +411,7 @@ static LRESULT CALLBACK InstallerWndProc(HWND h, UINT msg, WPARAM wParam, LPARAM
 
         SelectObject(hdc, st->fontSub);
         SetTextColor(hdc, RGB(148, 180, 230));
-        const wchar_t* hdrSub = L"\x0412\x0435\x0440\x0441\x0438\x044F 1.1 \x2022 \x0410\x0432\x0442\x043E\x0440: Lorkken";
+        const wchar_t* hdrSub = L"\x0412\x0435\x0440\x0441\x0438\x044F 1.2.1 \x2022 \x0410\x0432\x0442\x043E\x0440: Lorkken";
         TextOutW(hdc, 24, 46, hdrSub, static_cast<int>(wcslen(hdrSub)));
 
         EndPaint(h, &ps);
@@ -491,7 +491,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     HWND hwnd = CreateWindowExW(
         0,
         wc.lpszClassName,
-        L"\x0423\x0441\x0442\x0430\x043D\x043E\x0432\x043A\x0430 \x2014 NotificationsYou3 v1.1",
+        L"\x0423\x0441\x0442\x0430\x043D\x043E\x0432\x043A\x0430 \x2014 NotificationsYou3 v1.2.1",
         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
         sx, sy, winW, winH,
         nullptr, nullptr, hInst, &st
